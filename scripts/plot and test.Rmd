@@ -334,7 +334,9 @@ ridge4 <- ggplot(data_DA, aes(x = -lfc_pet_statusNo.Pet_pet_statusDog.Only, y = 
   ylab("")
 
 ggsave("/N/u/liaozh/Quartz/Desktop/Link to Zhengxu/Analysis/Results/plots/Ridge.png",
-(sub_ridge1+ridge1)/(sub_ridge2+ridge2)/(ridge3+ridge4),
+(sub_ridge1+ridge1)/(sub_ridge2+ridge2)/(ridge3+ridge4)+
+  plot_layout(guides = "collect")+
+  plot_annotation(tag_levels = "A"),
        type = "cairo",
   width = 12, height = 13, dpi = 300)
 ```
@@ -344,6 +346,7 @@ ggsave("/N/u/liaozh/Quartz/Desktop/Link to Zhengxu/Analysis/Results/plots/Ridge.
 ## PERMANOVA test for sample distance
 
 ```{r}
+load("/N/u/liaozh/Quartz/Desktop/Link to Zhengxu/DataSet/cleaned/biom/biom_07202026.Rdata")
 dist_matrix <- distance(biom, method = "bray")
 
 permanova_res <- adonis2(dist_matrix ~ pet_status, data = meta, permutations = 999)
@@ -351,6 +354,15 @@ permanova_res <- adonis2(dist_matrix ~ pet_status, data = meta, permutations = 9
 # devtools::install_github("pmartinezarbizu/pairwiseAdonis/pairwiseAdonis")
 library(pairwiseAdonis)
 pairwise_res <- pairwise.adonis(dist_matrix, meta$pet_status)
+
+set.seed(2026)
+disp_res <- betadisper(dist_matrix, meta$pet_status)
+permutest_res <- permutest(disp_res,  permutations = 999)
+#outputs
+permanova_res
+pairwise_res
+permutest_res
+
 ```
 
 
